@@ -1,0 +1,9 @@
+# Experiment A: global image + sentence-level text (no spatial/word attention)
+experiment:
+  name: experiment_a_global_sentence
+  mode: A
+
+loss:
+  lambda_global: 1.0
+  lambda_local: 0.0
+  use_contrastive_nt_xent: false

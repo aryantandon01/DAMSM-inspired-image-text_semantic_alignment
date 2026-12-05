@@ -1,0 +1,9 @@
+# Experiment B: spatial image (region pooling) + sentence-level text
+experiment:
+  name: experiment_b_spatial_sentence
+  mode: B
+
+loss:
+  lambda_global: 1.0
+  lambda_local: 0.0
+  use_contrastive_nt_xent: false

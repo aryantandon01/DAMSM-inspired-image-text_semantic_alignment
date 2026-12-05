@@ -1,0 +1,65 @@
+# Base configuration — shared across experiments A–D
+project_name: damsm_cub_alignment
+implementation_date: "2026-11-12"
+
+seed: 42
+device: auto  # auto | mps | cuda | cpu
+
+data:
+  cub_root: archive/CUB_200_2011
+  captions_file: data/captions/cub_icml.pkl  # build: scripts/build_caption_pickle.py
+  image_size: 299  # Inception-v3
+  max_caption_len: 25
+  glove_path: data/glove/glove.6B.300d.txt
+  glove_dim: 300
+  num_captions_per_image: 10
+  # Leakage-free: train captions only on train images at eval aggregation time
+  use_official_split: true
+
+encoder:
+  embed_dim: 256
+  backbone: inception_v3
+  freeze_backbone: true
+  spatial_dim: 768  # Inception-v3 mixed_7c output channels (pre-aux)
+  global_dim: 2048  # final adaptive pool
+
+text:
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.0
+
+attention:
+  temperature: 1.0
+  num_regions: 49  # 7x7 after adaptive assumption from mixed_7c 8x8 -> we use actual H*W
+
+training:
+  batch_size: 8
+  num_epochs: 30
+  lr: 2.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 5.0
+  num_workers: 0  # MPS-friendly
+  val_every: 1
+  checkpoint_every: 5
+  caption_sampling: random_one  # one caption per image per step
+
+loss:
+  lambda_global: 1.0
+  lambda_local: 1.0
+  margin: 0.2
+  use_contrastive_nt_xent: false
+  temperature: 0.07
+
+features:
+  cache_dir: outputs/feature_cache
+  use_cache: true
+  recompute_cache: false
+
+output:
+  dir: outputs
+  checkpoint_dir: checkpoints
+  log_dir: outputs/logs
+
+experiment:
+  name: base
+  mode: A  # A | B | C | D — overridden per run script

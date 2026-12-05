@@ -1,0 +1,5 @@
+{
+  "trainable_params": 3817728,
+  "device": "mps",
+  "memory": "device=mps (no detailed memory API)"
+}

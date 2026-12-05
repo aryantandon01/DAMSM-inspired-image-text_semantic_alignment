@@ -1,0 +1,9 @@
+# Experiment D: word-level attention + contrastive (NT-Xent) matching
+experiment:
+  name: experiment_d_contrastive
+  mode: D
+
+loss:
+  lambda_global: 1.0
+  lambda_local: 1.0
+  use_contrastive_nt_xent: true

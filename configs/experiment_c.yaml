@@ -1,0 +1,9 @@
+# Experiment C: spatial + word-level attention matching (DAMSM-style local)
+experiment:
+  name: experiment_c_word_attention
+  mode: C
+
+loss:
+  lambda_global: 1.0
+  lambda_local: 1.0
+  use_contrastive_nt_xent: false
